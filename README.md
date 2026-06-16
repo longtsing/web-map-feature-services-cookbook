@@ -1,4 +1,4 @@
-# Web Map / Feature Services Cookbook
+# Web 地图与要素服务教程
 
 <img src="thumbnail.png" alt="thumbnail" width="300"/>
 
@@ -6,87 +6,88 @@
 [![Binder](https://binder.projectpythia.org/badge_logo.svg)](https://binder.projectpythia.org/v2/gh/ProjectPythia/cookbook-template/main?labpath=notebooks)
 [![DOI](https://zenodo.org/badge/653301659.svg)](https://zenodo.org/badge/latestdoi/653301659)
 
-This Project Pythia Cookbook covers retrieving and using web map / feature services to help provide the necessary spatial context to your data.
+> **译者的话**
+>
+> 本仓库是 [Project Pythia / web-map-feature-services-cookbook](https://github.com/ProjectPythia/web-map-feature-services-cookbook) 的中文翻译版。原项目由 [Pythia](https://projectpythia.org/) 社区维护，是一套面向地球科学与地理信息领域的 Python 实战教程。
+>
+> 翻译的目标是让国内的气象、地理信息、地球科学领域的同学和研究者能够更方便地学习和使用 Web 地图与要素服务。教程中涉及的技术术语尽量保留英文原文，以方便与原始文档和代码对照。代码部分保持不变，仅对 Markdown 文本和注释进行了翻译。
+>
+> 本翻译基于 LLM 自动翻译 + 人工校对完成，如有不当之处欢迎提 Issue 或 PR。
+>
+> —— [longtsing](https://github.com/longtsing)
 
-Now using MyST!
+---
 
-## Motivation
+## 关于本教程
 
-By leveraging web map / feature services, users can easily access pre-processed data layers, utilize ready-to-use tiles, and benefit from production-level data that is continuously updated. This streamlines the data acquisition process and enables users to focus on their analysis tasks rather than data processing.
+本教程涵盖了检索和使用 Web Map / Feature Services，以帮助你为数据提供必要的空间上下文。
 
-- Pre-processed Data: Web map services provide access to a wide range of pre-processed geospatial data layers. This eliminates the need for users to perform data processing tasks themselves, saving time and effort.
+### 学习动机
 
-- Ready-to-Use Tiles: Users can simply fetch the tiles from the web map services and use them as a reference or overlay in their analysis. This makes it convenient to integrate the data into their own applications without the need to handle complex data processing workflows.
+通过利用 Web Map / Feature Services，用户可以轻松访问预处理的数据层、使用现成的瓦片，并受益于持续更新的生产级数据。这简化了数据获取流程，使用户能够专注于分析任务而非数据处理。
 
-- Production-Level Data: Web map services are often deployed at production level, ensuring that the data is up-to-date and near real-time. This is particularly advantageous for applications that require the latest information, such as weather monitoring or real-time asset tracking.
+- **预处理数据**：Web map services 提供对各类预处理地理空间数据层的访问。这消除了用户自行执行数据处理任务的需求，从而节省时间和人力。
+- **现成瓦片**：用户可以简单地从 Web Map Services 获取瓦片，并将其用作分析中的参考或叠加层。这使得将数据集成到他们自己的应用程序中变得非常方便，而无需处理复杂的数据处理工作流。
+- **生产级数据**：Web map services 通常在生产环境中部署，确保数据是最新的且接近实时。这对于需要最新信息的应用特别有利，例如天气监测或实时资产跟踪。
 
-## Authors
+## 原作者
 
-[Andrew Huang](https://github.com/ahuang11)
+Andrew Huang
 
-### Contributors
+### 贡献者
 
 <a href="https://github.com/ProjectPythia/web-map-feature-services-cookbook/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=ProjectPythia/web-map-feature-services-cookbook" />
 </a>
 
-## Structure
+## 教程结构
 
-This cookbook is broken up into two main sections - “Foundations” and “Example Workflows.”
+### 基础教程
 
-### Foundations
+- **Web Map Services** — 介绍 Web 地图服务的基本概念和使用方法
+- **Web Feature Services** — 介绍 Web 要素服务的基本概念和使用方法
 
-The foundational content includes:
+### 实战案例
 
-- Web Map Services
-- Web Feature Services
+- **NASA Earthdata GIBS Explorer** — 探索 NASA 地球数据 GIBS 服务
+- **卫星数据可视化** — 使用 Web 服务可视化卫星遥感数据
 
-### Example Workflows
+## 如何运行
 
-Example workflows include:
+### 方式一：在线运行（推荐新手）
 
-- NASA Earthdata GIBS Explorer
+最简单的方式是通过 Binder 直接在浏览器中运行，无需安装任何软件：
 
-### Running on Binder
+1. 打开你感兴趣的 Notebook 页面
+2. 点击页面右上角的 🚀 火箭图标
+3. 选择 **"launch Binder"**
+4. 等待环境加载完成后即可交互
 
-The simplest way to interact with a Jupyter Notebook is through
-[Binder](https://binder.projectpythia.org/), which enables the execution of a
-[Jupyter Book](https://jupyterbook.org) in the cloud. The details of how this works are not
-important for now. All you need to know is how to launch a Pythia
-Cookbooks chapter via Binder. Simply navigate your mouse to
-the top right corner of the book chapter you are viewing and click
-on the rocket ship icon, (see figure below), and be sure to select
-“launch Binder”. After a moment you should be presented with a
-notebook that you can interact with. I.e. you’ll be able to execute
-and even change the example programs. You’ll see that the code cells
-have no output at first, until you execute them by pressing
-{kbd}`Shift`\+{kbd}`Enter`. Complete details on how to interact with
-a live Jupyter notebook are described in [Getting Started with
-Jupyter](https://foundations.projectpythia.org/foundations/getting-started-jupyter).
+> 如果你不熟悉 Jupyter Notebook 的操作，可以参考 [Jupyter 入门指南](https://foundations.projectpythia.org/foundations/getting-started-jupyter)。
 
-### Running on Your Own Machine
+### 方式二：本地运行
 
-If you are interested in running this material locally on your computer, you will need to follow this workflow:
+如果你想在本地机器上运行，请按以下步骤操作：
 
-(Replace "cookbook-example" with the title of your cookbooks)
-
-1. Clone the `https://github.com/ProjectPythia/web-map-feature-services-cookbook` repository:
+1. 克隆仓库
 
    ```bash
-    git clone https://github.com/ProjectPythia/web-map-feature-services-cookbook.git
-   ```
-
-1. Move into the `web-map-feature-services-cookbook` directory
-   ```bash
+   git clone https://github.com/ProjectPythia/web-map-feature-services-cookbook.git
    cd web-map-feature-services-cookbook
    ```
-1. Create and activate your conda environment from the `environment.yml` file
+
+2. 创建并激活 conda 环境
+
    ```bash
    conda env create -f environment.yml
-   conda activate web-map-feature-services-cookbook-dev
+   conda activate web-map-feature-services-cookbook
    ```
-1. Move into the `notebooks` directory and start up Jupyterlab
+
+3. 启动 JupyterLab
+
    ```bash
    cd notebooks/
    jupyter lab
    ```
+
+首次运行建议先浏览 [Pythia Foundations](https://foundations.projectpythia.org) 中的 Python 和 Jupyter 基础内容。
